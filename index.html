@@ -85,7 +85,7 @@ a{color:var(--blue)}
 .bar nav{display:flex;gap:4px 14px;flex-wrap:wrap;flex:1 1 auto}
 .bar nav a{text-decoration:none;color:var(--ink);font-family:Quicksand,Catamaran,sans-serif;font-weight:600;font-size:15px;padding:8px 0;border-bottom:2px solid transparent}
 .bar nav a:hover{border-color:var(--orange)}
-.search{display:flex;gap:8px;flex:0 1 300px;margin-left:auto}
+.search{display:flex;gap:8px;flex:0 1 240px;margin-left:auto}
 @media(min-width:1000px){.bar nav{flex-wrap:nowrap;white-space:nowrap}}
 @media(max-width:999px){.search{flex:1 1 260px;margin-left:0}}
 .search input{flex:1;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
@@ -95,7 +95,7 @@ a{color:var(--blue)}
 </style>
 <div class="bar"><div class="wrap">
   <nav id="nav" aria-label="Sections"></nav>
-  <div class="search"><input id="q" type="search" placeholder="Search, e.g. email" aria-label="Search these pages"><button class="btn" id="all" type="button">Open all</button></div>
+  <div class="search"><input id="q" type="search" placeholder="Search" aria-label="Search these pages"><button class="btn" id="all" type="button">Open all</button></div>
 </div></div>
 
 <style>
@@ -271,7 +271,7 @@ const DATA=[
   P("Our research and development programme lets colleagues lead their own professional development.","work"),
   P("Training and development for support staff.","agree")]}
 ]},
-{id:"families",nav:"Families and visitors",title:"How we communicate with families and visitors",lede:"Families and staff want the same thing: for young people to do well. We ask everyone to treat one another with the courtesy we would expect from any public service.",items:[
+{id:"families",nav:"Families & visitors",title:"How we communicate with families and visitors",lede:"Families and staff want the same thing: for young people to do well. We ask everyone to treat one another with the courtesy we would expect from any public service.",items:[
  {id:"expect",title:"What families can expect from us",sum:"We aim to be courteous and helpful in every contact with families, and to answer emails within two school days.",pts:[
   P("We answer emails within two school days, or arrange a phone call or meeting if that would help more.","pol"),
   P("Staff reply during core school hours, 07:00 to 18:00, Monday to Friday.","pol"),
@@ -303,7 +303,7 @@ const DATA=[
   P("If that doesn\u2019t settle it, the school\u2019s complaints procedure explains the next steps.","new")],
   more:"Related policy: Complaints Policy"}
 ]},
-{id:"world",nav:"The wider world",title:"How we care for the wider world",lede:"Our vision is education to understand the world and change it for the better. We try to show that in how we run the school, as well as in what we teach.",items:[
+{id:"world",nav:"Wider world",title:"How we care for the wider world",lede:"Our vision is education to understand the world and change it for the better. We try to show that in how we run the school, as well as in what we teach.",items:[
  {id:"planet",title:"How we look after the environment",sum:"We are working towards a sustainable school, and we teach young people to understand and act on the climate emergency.",pts:[
   P("We reduce our energy use, waste and paper, and work with the partners who run our building to monitor energy across the site.","sus"),
   P("We protect wildlife on the school grounds, and look after our community garden and wildflower areas.","sus"),
