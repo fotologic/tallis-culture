@@ -82,7 +82,7 @@ a{color:var(--blue)}
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.bar nav{display:flex;gap:4px 18px;flex-wrap:wrap;flex:1 1 auto}
+.bar nav{display:flex;gap:4px 14px;flex-wrap:wrap;flex:1 1 auto}
 .bar nav a{text-decoration:none;color:var(--ink);font-family:Quicksand,Catamaran,sans-serif;font-weight:600;font-size:15px;padding:8px 0;border-bottom:2px solid transparent}
 .bar nav a:hover{border-color:var(--orange)}
 .search{display:flex;gap:8px;flex:0 1 300px;margin-left:auto}
@@ -136,6 +136,9 @@ details.it[open] summary::after{transform:rotate(225deg);top:28px}
 .tag.agree{background:var(--orange);color:#fff}
 .nosrc .tag:not(.agree){display:none}
 .more{margin:14px 0 0;font-size:15px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.links a{display:inline-block;font-size:15px;padding:6px 14px;border-radius:99px;background:var(--tint,#f2f7f9);color:var(--ink);text-decoration:none;border:1px solid var(--rule,#d5e2e8)}
+.links a:hover{border-color:var(--blue)}
 .extra{margin-top:12px;font-size:15px}
 .extra summary{cursor:pointer;color:var(--blue);font-weight:500;min-height:32px}
 .extra ol{margin:6px 0 0;padding-left:22px}
@@ -168,6 +171,31 @@ footer .motto{font-family:Quicksand,Catamaran,sans-serif;font-weight:600;font-si
 const SRC={comms:"Communication Charter",work:"Workload Charter",lang:"Language Charter",stud:"Student language poster",sus:"Sustainability Charter",space:"Shared spaces poster",vision:"Vision slides",pol:"Communications Policy",tagr:"Tallis Agreement",code:"Code of Conduct",equal:"Equality and Diversity Policy",behav:"Behaviour Policy",access:"Accessibility Plan",new:"New wording",agree:"To be agreed"};
 const P=(t,...s)=>({t,s});
 const DATA=[
+{id:"character",nav:"Character",title:"Who we try to be",lede:"Kindness sits in the centre of TALLIS Character. Five character traits describe who we try to be, and five habits describe how we learn.",items:[
+ {id:"traits",title:"TALLIS Character",sum:"As a community we agreed on five character traits that make us \u2018Tallis\u2019: kind, honest, fair, respectful and optimistic.",pts:[
+  P("Kind: caring and compassionate. Be nice to people."),
+  P("Honest: truthful, doing what is right, with integrity."),
+  P("Fair: even-handed and just."),
+  P("Respectful: caring about other people\u2019s feelings and wellbeing. Everyone counts."),
+  P("Optimistic: hopeful about the future, and expecting good things to come."),
+  P("Thinking about who we are and how we treat each other helps us prepare for a happy and successful future, and to flourish now.")],
+  links:[{t:"TALLIS Character on the school website",u:"https://www.thomastallisschool.com/tallis-character.html"},{t:"Handy guide to character education (PDF)",u:"https://www.thomastallisschool.com/uploads/2/2/8/7/2287089/handy_guide_to_character_education.pdf"}]},
+ {id:"values",title:"TALLIS Character and British Values",sum:"Our five traits connect closely to the British Values set out by the government: democracy, the rule of law, individual liberty, and mutual respect for and tolerance of those with different faiths and beliefs and for those without faith.",pts:[
+  P("Kind (mutual respect and tolerance): kindness is at the root of mutual respect. Violence is never kind."),
+  P("Honest (the rule of law): the law demands honesty and truthfulness."),
+  P("Fair (democracy and the rule of law): it is fair that every adult is entitled to a vote. All citizens are entitled to fair and unbiased legal representation."),
+  P("Respectful (mutual respect, tolerance and the rule of law): we respect each other\u2019s rights and beliefs, as adult citizens do. Extremism robs people of their liberties."),
+  P("Optimistic (individual liberty and democracy): we trust each other to look after the common good. That\u2019s a reason to be optimistic about the future.")],
+  links:[{t:"TALLIS Character and British Values poster (PDF)",u:"tallis-character-british-values.pdf"}]},
+ {id:"habits",title:"TALLIS Habits",sum:"Five habits of mind help us learn well: inquisitive, collaborative, persistent, disciplined and imaginative.",pts:[
+  P("Inquisitive: wondering and questioning; exploring and investigating; challenging assumptions."),
+  P("Collaborative: co-operating appropriately; giving and receiving feedback; sharing the product."),
+  P("Persistent: sticking with difficulty; daring to be different; tolerating uncertainty."),
+  P("Disciplined: crafting and improving; reflecting critically; developing techniques."),
+  P("Imaginative: using intuition; making connections; playing with possibilities."),
+  P("Teachers build the Habits into lessons, and students in Years 7 and 8 keep a Tallis Habits Journal. The Habits are based on research by Bill Lucas, Ellen Spencer and Guy Claxton (2013).")],
+  links:[{t:"TALLIS Habits on the school website",u:"https://www.thomastallisschool.com/tallis-habits.html"},{t:"TALLIS Habits poster (PDF)",u:"https://www.thomastallisschool.com/uploads/2/2/8/7/2287089/habits_of_mind_poster_update_jan_20.pdf"}]}
+]},
 {id:"communicate",nav:"Communicating",title:"How we communicate with one another",lede:"Good communication builds trust between colleagues. The way we speak and write should reflect the kind of community we want to be.",items:[
  {id:"language",title:"How we use spoken and written language",sum:"We speak to and about everyone with respect, in person, in writing and online.",pts:[
   P("We are respectful to everyone and about everyone, whether or not they are in the room.","stud"),
@@ -313,7 +341,7 @@ const byId=Object.fromEntries(all.map(i=>[i.id,i]));
 document.getElementById("nav").innerHTML=DATA.map(c=>`<a href="#${c.id}">${esc(c.nav)}</a>`).join("");
 document.getElementById("startList").innerHTML=START.map(id=>`<li><div><a href="#${id}" data-open="${id}">${esc(byId[id].title)}</a><span>${esc(byId[id].sum)}</span></div></li>`).join("");
 
-const item=i=>`<details class="it" id="${i.id}"><summary><h3>${esc(i.title)}</h3><p class="sum">${esc(i.sum)}</p></summary><div class="body"><ul>${i.pts.filter(p=>!p.s.includes("agree")).map(p=>`<li><span class="t">${esc(p.t)}</span>${tags(p.s)}</li>`).join("")}</ul>${i.extra?`<details class="extra"><summary>${esc(i.extra.label)}</summary><ol>${i.extra.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}${i.more?`<p class="more">${esc(i.more)}. Links will be added when the new website is live.</p>`:""}</div></details>`;
+const item=i=>`<details class="it" id="${i.id}"><summary><h3>${esc(i.title)}</h3><p class="sum">${esc(i.sum)}</p></summary><div class="body"><ul>${i.pts.filter(p=>!p.s.includes("agree")).map(p=>`<li><span class="t">${esc(p.t)}</span>${tags(p.s)}</li>`).join("")}</ul>${i.extra?`<details class="extra"><summary>${esc(i.extra.label)}</summary><ol>${i.extra.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}${i.links?`<p class="links">${i.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</p>`:""}${i.more?`<p class="more">${esc(i.more)}. Links will be added when the new website is live.</p>`:""}</div></details>`;
 const main=document.getElementById("chapters");
 main.innerHTML=DATA.map(c=>`<section class="band chap" id="${c.id}"><div class="wrap"><div><h2>${esc(c.title)}</h2><p class="lede">${esc(c.lede)}</p></div><div class="items">${c.items.map(item).join("")}</div></div></section>`).join("");
 
